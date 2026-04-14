@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ app_name }}</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --text: #1f2937;
+      --accent: #0f766e;
+      --muted: #6b7280;
+    }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, sans-serif;
+      background: linear-gradient(135deg, #e0f2fe, #f8fafc);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      min-height: 100vh;
+    }
+    .card {
+      background: var(--card);
+      border-radius: 12px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+      max-width: 700px;
+      width: 92%;
+      padding: 28px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      color: var(--accent);
+      font-size: 1.9rem;
+    }
+    p {
+      margin: 8px 0;
+      line-height: 1.6;
+    }
+    .meta {
+      color: var(--muted);
+      margin-top: 14px;
+      border-top: 1px solid #e5e7eb;
+      padding-top: 12px;
+      font-size: 0.95rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>{{ app_name }}</h1>
+    <p>This page was deployed automatically using Ansible.</p>
+    <p>Environment: <strong>{{ app_env }}</strong></p>
+    <p>Version: <strong>{{ app_version }}</strong></p>
+    <div class="meta">Automation status: Successful deployment by Ansible playbook.</div>
+  </div>
+</body>
+</html>

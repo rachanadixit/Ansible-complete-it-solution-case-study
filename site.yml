@@ -1,0 +1,57 @@
+---
+- name: Complete IT Solution with Ansible
+  hosts: web
+  become: true
+  vars_files:
+    - group_vars/all.yml
+
+  tasks:
+    - name: Update apt cache (Debian/Ubuntu)
+      ansible.builtin.apt:
+        update_cache: true
+      when: ansible_facts.os_family == "Debian"
+
+    - name: Install required packages (Debian/Ubuntu)
+      ansible.builtin.apt:
+        name:
+          - nginx
+          - curl
+        state: present
+      when: ansible_facts.os_family == "Debian"
+
+    - name: Install required packages (RHEL/CentOS)
+      ansible.builtin.yum:
+        name:
+          - nginx
+          - curl
+        state: present
+      when: ansible_facts.os_family == "RedHat"
+
+    - name: Ensure web root directory exists
+      ansible.builtin.file:
+        path: "{{ web_root }}"
+        state: directory
+        mode: "0755"
+
+    - name: Deploy sample application page
+      ansible.builtin.template:
+        src: templates/index.html.j2
+        dest: "{{ web_root }}/index.html"
+        mode: "0644"
+
+    - name: Ensure nginx service is enabled and running
+      ansible.builtin.service:
+        name: nginx
+        state: started
+        enabled: true
+
+    - name: Validate web service response
+      ansible.builtin.uri:
+        url: http://localhost
+        method: GET
+        status_code: 200
+      register: http_check
+
+    - name: Show validation result
+      ansible.builtin.debug:
+        msg: "Application is reachable. HTTP status: {{ http_check.status }}"

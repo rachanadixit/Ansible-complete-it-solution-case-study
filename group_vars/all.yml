@@ -1,0 +1,4 @@
+app_name: "ABC Retail Tech Portal"
+app_env: "Lab"
+app_version: "1.0.0"
+web_root: "/var/www/html"
